@@ -1,4 +1,3 @@
-
 package com.pediacare.backend.controller;
 
 import java.util.List;
@@ -24,7 +23,7 @@ public class DoseScheduleController {
 
         String sql = """
             SELECT s.schedule_id, v.vaccine_name,
-                   s.dose_number, s.recommended_age_days
+                   s.dose_number, s.recommended_age_months
             FROM vaccine_dose_schedule s
             JOIN vaccine v ON s.vaccine_id = v.vaccine_id
             ORDER BY v.vaccine_name, s.dose_number
@@ -39,7 +38,7 @@ public class DoseScheduleController {
 
         String sql = """
             INSERT INTO vaccine_dose_schedule
-            (vaccine_id, dose_number, recommended_age_days)
+            (vaccine_id, dose_number, recommended_age_months)
             VALUES (?, ?, ?)
             """;
 
@@ -47,7 +46,7 @@ public class DoseScheduleController {
             sql,
             schedule.get("vaccineId"),
             schedule.get("doseNumber"),
-            schedule.get("recommendedAgeDays")
+            schedule.get("recommendedAgeMonths")
         );
 
         return "Dose schedule added successfully!";

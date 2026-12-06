@@ -30,7 +30,7 @@ public class VaccinationStatusController {
 
         String sql = """
             SELECT s.schedule_id, v.vaccine_name,
-                   s.dose_number, s.recommended_age_days
+                   s.dose_number, s.recommended_age_months
             FROM vaccine_dose_schedule s
             JOIN vaccine v ON s.vaccine_id = v.vaccine_id
             ORDER BY v.vaccine_name, s.dose_number
@@ -48,10 +48,10 @@ public class VaccinationStatusController {
             int scheduleId =
                     ((Number) dose.get("schedule_id")).intValue();
 
-            int ageDays =
-                    ((Number) dose.get("recommended_age_days")).intValue();
+            int recommendedAgeMonths =
+                    ((Number) dose.get("recommended_age_months")).intValue();
 
-            LocalDate dueDate = dob.plusDays(ageDays);
+            LocalDate dueDate = dob.plusMonths(recommendedAgeMonths);
 
             String checkSql = """
                 SELECT COUNT(*)
